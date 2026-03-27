@@ -3,15 +3,24 @@ public class Produto {
     private int idProduto;
     private String nomeProduto;
     private double precoProduto;
+    private int quantidadeProduto;
     private boolean disponivel;
+    private static int contadorId= 1;
 
-    public Produto(int idProduto, String nomeProduto, double precoProduto, boolean disponivel) {
-        this.idProduto = idProduto;
+
+// Usando o static no contador valor não reseta porque ele está guardado na "memória da classe",
+// que permanece viva enquanto o programa estiver rodando, independentemente de quantos objetos você crie.
+
+
+    public Produto(String nomeProduto, double precoProduto, int quantidadeProduto) {
+        this.idProduto = contadorId++;
         this.nomeProduto = nomeProduto;
         this.precoProduto = precoProduto;
-        this.disponivel = true;
-    }
+        this.quantidadeProduto = quantidadeProduto;
 
+
+
+    }
 
     public int getIdProduto() {
         return idProduto;
@@ -25,9 +34,23 @@ public class Produto {
         return precoProduto;
     }
 
-    public void setDisponivel(boolean disponivel) {
-        this.disponivel = disponivel;
+    public int getQuantidadeProduto() {
+        return quantidadeProduto;
     }
 
+    public boolean isDisponivel() {
+        return disponivel;
+    }
 
+    @Override
+    public String toString() {
+        return "Produto{" +
+                "idProduto=" + idProduto +
+                ", nomeProduto='" + nomeProduto + '\'' +
+                ", precoProduto=" + precoProduto +
+                ", quantidadeProduto=" + quantidadeProduto +
+                ", disponivel=" + disponivel +
+
+                '}';
+    }
 }

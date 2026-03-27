@@ -7,6 +7,19 @@ public class Venda {
     private LocalDate dataVenda;
     private double valorTotalVenda;
 
+
+    // o construtor tem sempre o nome da classe
+
+  /*  public Venda(Estoque estoque)
+    {
+        var existeEmEstoque = estoque.existeEmEstoque();
+
+        if (!existeEmEstoque)
+        {
+            throw new Exception();
+        }
+    }*/
+
     public int getIdVenda() {
         return idVenda;
     }
